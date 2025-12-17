@@ -1,4 +1,5 @@
 import { LitElement, html, css } from 'lit';
+import confetti from 'canvas-confetti';
 import { TodoModel } from '../models/todo-model.js';
 import { StorageService } from '../services/storage-service.js';
 import './todo-form.js';
@@ -136,6 +137,15 @@ export class TodoApp extends LitElement {
 
   handleToggleTodo(e) {
     this.model.toggleComplete(e.detail.id);
+    const todo = this.model.todos.find(todo => todo.id === e.detail.id);
+    if (todo && todo.completed) {
+      confetti({
+        origin: {
+          x: e.detail.x,
+          y: e.detail.y
+        }
+      });
+    }
   }
 
   handleDeleteTodo(e) {

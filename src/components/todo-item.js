@@ -27,7 +27,6 @@ export class TodoItem extends LitElement {
     }
 
     .todo-item:hover {
-      transform: translateX(4px);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     }
 
@@ -116,8 +115,12 @@ export class TodoItem extends LitElement {
   }
 
   handleToggle() {
+    const checkbox = this.shadowRoot.querySelector('.checkbox');
+    const rect = checkbox.getBoundingClientRect();
+    const x = (rect.left + rect.width / 2) / window.innerWidth;
+    const y = (rect.top + rect.height / 2) / window.innerHeight;
     this.dispatchEvent(new CustomEvent('toggle-todo', {
-      detail: { id: this.todo.id },
+      detail: { id: this.todo.id, x, y },
       bubbles: true,
       composed: true
     }));

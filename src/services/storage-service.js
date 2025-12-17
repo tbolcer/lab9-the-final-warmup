@@ -9,10 +9,10 @@ export class StorageService {
   /**
    * Save data to localStorage
    */
-  save(k, d) {
+  save(key, data) {
     try {
-      const fk = `${this.storageKey}_${k}`;
-      localStorage.setItem(fk, JSON.stringify(d));
+      const fullKey = `${this.storageKey}_${key}`;
+      localStorage.setItem(fullKey, JSON.stringify(data));
     } catch (error) {
       console.error('Failed to save to localStorage:', error);
     }
@@ -24,8 +24,8 @@ export class StorageService {
   load(key, defaultValue = null) {
     try {
       const fullKey = `${this.storageKey}_${key}`;
-      const item = localStorage.getItem(fullKey);
-      return item ? JSON.parse(item) : defaultValue;
+      const storedItem = localStorage.getItem(fullKey);
+      return storedItem ? JSON.parse(storedItem) : defaultValue;
     } catch (error) {
       console.error('Failed to load from localStorage:', error);
       return defaultValue;
@@ -35,12 +35,12 @@ export class StorageService {
   /**
    * Remove data from localStorage
    */
-  remove(k) {
+  remove(key) {
     try {
-      const fullK = `${this.storageKey}_${k}`;
-      localStorage.removeItem(fullK);
-    } catch (e) {
-      console.error('Failed to remove from localStorage:', e);
+      const fullKey = `${this.storageKey}_${key}`;
+      localStorage.removeItem(fullKey);
+    } catch (error) {
+      console.error('Failed to remove from localStorage:', error);
     }
   }
 
@@ -50,13 +50,13 @@ export class StorageService {
   clear() {
     try {
       const keysToRemove = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        if (key && key.startsWith(this.storageKey)) {
-          keysToRemove.push(key);
+      for (let index = 0; index < localStorage.length; index++) {
+        const storageKey = localStorage.key(index);
+        if (storageKey && storageKey.startsWith(this.storageKey)) {
+          keysToRemove.push(storageKey);
         }
       }
-      keysToRemove.forEach(key => localStorage.removeItem(key));
+      keysToRemove.forEach(storageKey => localStorage.removeItem(storageKey));
     } catch (error) {
       console.error('Failed to clear localStorage:', error);
     }

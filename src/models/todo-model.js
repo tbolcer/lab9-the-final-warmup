@@ -48,9 +48,9 @@ export class TodoModel {
    * Toggle todo completion status
    */
   toggleComplete(id) {
-    const todo = this.todos.find(t => t.id === id);
-    if (todo) {
-      todo.completed = !todo.completed;
+    const todoIndex = this.todos.findIndex(todo => todo.id === id);
+    if (todoIndex !== -1) {
+      this.todos[todoIndex] = { ...this.todos[todoIndex], completed: !this.todos[todoIndex].completed };
       this.save();
       this.notify();
     }
@@ -60,7 +60,7 @@ export class TodoModel {
    * Delete a todo
    */
   deleteTodo(id) {
-    this.todos = this.todos.filter(t => t.id !== id);
+    this.todos = this.todos.filter(todo => todo.id !== id);
     this.save();
     this.notify();
   }
@@ -69,9 +69,9 @@ export class TodoModel {
    * Update todo text
    */
   updateTodo(id, newText) {
-    const todo = this.todos.find(t => t.id === id);
-    if (todo && newText && newText.trim() !== '') {
-      todo.text = newText.trim();
+    const todoIndex = this.todos.findIndex(todo => todo.id === id);
+    if (todoIndex !== -1 && newText && newText.trim() !== '') {
+      this.todos[todoIndex] = { ...this.todos[todoIndex], text: newText.trim() };
       this.save();
       this.notify();
     }
@@ -81,7 +81,7 @@ export class TodoModel {
    * Clear all completed todos
    */
   clearCompleted() {
-    this.todos = this.todos.filter(t => !t.completed);
+    this.todos = this.todos.filter(todo => !todo.completed);
     this.save();
     this.notify();
   }
@@ -99,14 +99,14 @@ export class TodoModel {
    * Get count of active todos
    */
   get activeCount() {
-    return this.todos.filter(t => !t.completed).length;
+    return this.todos.filter(todo => !todo.completed).length;
   }
 
   /**
    * Get count of completed todos
    */
   get completedCount() {
-    return this.todos.filter(t => t.completed).length;
+    return this.todos.filter(todo => todo.completed).length;
   }
 
   /**
